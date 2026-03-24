@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Donate qua QR & App ngân hàng</title>
+  <title>💖 Donate For Me</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>💖</text></svg>">
   <style>
     :root {
       --bg: #0f172a;
@@ -742,6 +743,27 @@
 
     renderInfo();
     loadApps();
+
+    // Auto-play music on page load or first interaction
+    const audioEl = document.querySelector('audio');
+    const playMusic = () => {
+      audioEl.play().catch(() => {
+        // Silent fail - will retry on next interaction
+      });
+    };
+
+    // Try to play immediately
+    playMusic();
+
+    // Also try on first user interaction
+    document.addEventListener('click', playMusic, { once: true });
+    document.addEventListener('scroll', playMusic, { once: true });
+    document.addEventListener('touchstart', playMusic, { once: true });
   </script>
+
+  <!-- Background Music -->
+  <audio autoplay loop style="display: none;">
+    <source src="https://files.catbox.moe/6vktxq.mp3" type="audio/mpeg">
+  </audio>
 </body>
 </html>
